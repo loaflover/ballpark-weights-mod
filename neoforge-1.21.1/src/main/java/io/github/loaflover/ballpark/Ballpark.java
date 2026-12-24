@@ -32,6 +32,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -182,7 +183,13 @@ public final class Ballpark {
         String why = e != null ? "estimated: " + e.material.name().toLowerCase(java.util.Locale.ROOT) + ", " + Math.round(e.volume * 100)
                 + "% of a block" + (e.hollow ? ", hollow" : "")
                 : chosen.contains(block) ? "chosen by Sable, the mod or a data pack" : "no weight set, so Sable's default";
-        source.sendSuccess(() -> Component.literal(id + " weighs " + mass + " (" + why + ")"), false);
+        StringBuilder text = new StringBuilder(id + " weighs " + mass + " (" + why + "). To compare:");
+        Block[] known = {Blocks.WHITE_WOOL, Blocks.OAK_PLANKS, Blocks.STONE, Blocks.IRON_BLOCK};
+        String[] names = {" wool ", ", oak planks ", ", stone ", ", iron block "};
+        for (int i = 0; i < known.length; i++) {
+            text.append(names[i]).append(PhysicsBlockPropertyHelper.getMass(source.getLevel(), pos, known[i].defaultBlockState()));
+        }
+        source.sendSuccess(() -> Component.literal(text.append('.').toString()), false);
         return 1;
     }
 

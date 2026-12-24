@@ -20,7 +20,7 @@ space it fills, and whether it is hollow like a machine.
 
 - **It never overrules anyone.** Weights set by Sable, the block's own mod or a data pack stay as they are.
 - **No setup.** It works for any mod, including ones we have never heard of.
-- **`/ballpark inspect`** tells you what a block weighs and why.
+- **`/ballpark inspect`** tells you what a block weighs and why, next to the weights of wool, planks, stone and iron.
 - **`/ballpark export`** writes everything as a data pack, so pack makers can correct what they disagree with.
 
 **Good to know**

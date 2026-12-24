@@ -12,7 +12,8 @@ treats a cushion and a steel block as equally heavy. Ballpark Weights estimates 
 
 Commands for operators:
 
-- `/ballpark inspect`: weight of the block you look at, and where that weight comes from.
+- `/ballpark inspect`: weight of the block you look at, where that weight comes from, and the weights of a few
+  well-known blocks to compare it with.
 - `/ballpark report`: how many blocks of each mod were estimated.
 - `/ballpark export`: writes all estimates as a data pack to the folder `ballpark-export`, to correct by hand.
 
