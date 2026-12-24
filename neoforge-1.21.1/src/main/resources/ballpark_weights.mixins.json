@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.loaflover.ballpark.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["LoaderMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

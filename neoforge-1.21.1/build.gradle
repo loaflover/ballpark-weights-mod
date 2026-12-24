@@ -1,0 +1,5 @@
+plugins { id 'net.neoforged.moddev' }
+apply from: rootProject.file('gradle/common.gradle')
+neoForge { version = neoforge_121 }
+repositories { maven { url 'https://maven.ryanhcode.dev/releases'; content { includeGroupByRegex 'dev\\.ryanhcode.*' } } }
+dependencies { compileOnly('dev.ryanhcode.sable:sable-common-1.21.1:2.0.7') { transitive = false } }
